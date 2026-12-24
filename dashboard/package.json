@@ -1,0 +1,7 @@
+{
+  "name": "nizharharrymukti-admin",
+  "private": true,
+  "type": "module",
+  "description": "Admin dashboard for nizharharrymukti-web (Vercel Serverless Functions). No build step.",
+  "engines": { "node": ">=20" }
+}

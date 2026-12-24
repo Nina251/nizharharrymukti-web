@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard — Nizhar Harry Mukti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="loginView" class="login" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <span class="brand-mark" aria-hidden="true">NH</span>
+    <h1>Dashboard Portofolio</h1>
+    <p class="muted">Masuk untuk mengelola Experience, Sertifikat, Project dan Skills.</p>
+    <label class="field"><span>Username</span><input name="username" autocomplete="username" required maxlength="100"></label>
+    <label class="field"><span>Password</span>
+      <span class="pw"><input name="password" type="password" autocomplete="current-password" required maxlength="200">
+      <button type="button" class="pw-toggle" aria-label="Tampilkan password" aria-pressed="false">Lihat</button></span>
+    </label>
+    <p class="form-error" id="loginError" role="alert"></p>
+    <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+  </form>
+</main>
+
+<!-- APP -->
+<div id="appView" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar-l"><span class="brand-mark sm" aria-hidden="true">NH</span><strong>Dashboard</strong></div>
+    <div class="topbar-r">
+      <a class="btn btn-ghost" href="https://nizharharrymukti-web.vercel.app/" data-site-link target="_blank" rel="noopener">Lihat website ↗</a>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Bagian portofolio">
+    <button role="tab" data-section="experience" aria-selected="true">Experience</button>
+    <button role="tab" data-section="certificates" aria-selected="false">Sertifikat</button>
+    <button role="tab" data-section="projects" aria-selected="false">Project</button>
+    <button role="tab" data-section="skills" aria-selected="false">Skills</button>
+  </nav>
+
+  <main class="panel" id="panel" role="tabpanel" aria-live="polite"></main>
+</div>
+
+<!-- EDITOR -->
+<dialog class="editor" id="editor" aria-labelledby="editorTitle">
+  <form method="dialog" class="editor-form" id="editorForm" novalidate>
+    <header class="editor-head">
+      <h2 id="editorTitle">Edit</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup">✕</button>
+    </header>
+    <div class="editor-body" id="editorBody"></div>
+    <footer class="editor-foot">
+      <p class="form-error" id="editorError" role="alert"></p>
+      <button type="button" class="btn btn-ghost" data-close>Batal</button>
+      <button type="submit" class="btn btn-primary" id="saveBtn">Simpan &amp; publikasikan</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- CONFIRM -->
+<dialog class="confirm" id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Hapus?</h2>
+  <p id="confirmText"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-ghost" value="no">Batal</button>
+    <button type="button" class="btn btn-danger" value="yes">Hapus</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>

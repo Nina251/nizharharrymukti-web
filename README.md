@@ -2,6 +2,10 @@
 
 Website portofolio satu halaman bertema luar angkasa: langit berbintang yang bereaksi terhadap kursor, bumi 3D yang berputar, dan section About, Projects, Experience, Education, Skills, serta Contact.
 
+## Dashboard admin
+
+Experience, Sertifikat, Project dan Skills dikelola lewat dashboard terpisah di **https://nizharharrymukti-admin.vercel.app** (kode di folder `dashboard/`). Panduan pengaturan dan pemakaian ada di [ADMIN.md](ADMIN.md).
+
 ## Cara menjalankan di VS Code
 
 Halaman ini **harus dibuka lewat server lokal**. Kalau `index.html` dibuka langsung dengan klik dua kali, browser memblokir tekstur bumi dan yang muncul hanya planet cadangan biasa.
@@ -37,6 +41,9 @@ certificates.html   Halaman semua sertifikat beserta penjelasannya
 js/projects-data.js      Data proyek (featured: true tampil di beranda, maks. 3; liveUrl / video / repo)
 js/projects.js           Kartu proyek di beranda + halaman semua proyek + pemutar video demo
 js/contact.js            Formulir kontak → email lewat Web3Forms (isi WEB3FORMS_KEY di bagian atas file)
+js/skills-data.js        Data kartu Skills (dikelola lewat dashboard)
+js/skills.js             Menampilkan kartu Skills dari skills-data.js
+dashboard/               Dashboard admin (project Vercel terpisah): tampilan, /api, dan scripts/
 projects.html       Halaman semua proyek beserta penjelasan, demo dan source code
 assets/projects/    Sampul (tangkapan layar asli) dan video demo proyek
 assets/earth/       Tekstur bumi NASA Blue Marble (dari contoh three.js)
