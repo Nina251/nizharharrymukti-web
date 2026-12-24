@@ -83,6 +83,18 @@ window.JOURNEY = [
       {
         "src": "assets/journey/on-the-map/foto-5.webp",
         "caption": "Rafting day with the whole project team"
+      },
+      {
+        "src": "assets/journey/on-the-map/foto-4f0fbj.webp",
+        "caption": ""
+      },
+      {
+        "src": "assets/journey/on-the-map/foto-8du375.webp",
+        "caption": ""
+      },
+      {
+        "src": "assets/journey/on-the-map/foto-o2t753.webp",
+        "caption": ""
       }
     ]
   },
