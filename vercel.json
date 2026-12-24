@@ -1,3 +1,7 @@
 {
-  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)dashboard'"
+  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)dashboard'",
+  "redirects": [
+    { "source": "/dashboard", "destination": "/", "permanent": false },
+    { "source": "/dashboard/:path*", "destination": "/", "permanent": false }
+  ]
 }
