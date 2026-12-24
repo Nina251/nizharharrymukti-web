@@ -29,7 +29,7 @@ const again = await ask('Ulangi password: ', true);
 if (again !== password) { console.error('Password tidak sama.'); process.exit(1); }
 
 console.log('\nSalin tiga nilai ini ke Vercel → Settings → Environment Variables:\n');
-console.log('ADMIN_USERNAME      = ' + username);
-console.log('ADMIN_PASSWORD_HASH = ' + hashPassword(password));
-console.log('SESSION_SECRET      = ' + crypto.randomBytes(48).toString('base64url'));
+console.log('ADMIN_USERNAME=' + username);
+console.log('ADMIN_PASSWORD_HASH=' + hashPassword(password));
+console.log('SESSION_SECRET=' + crypto.randomBytes(48).toString('base64url'));
 console.log('\nPassword aslinya tidak ikut tercetak. Simpan password di tempat aman (misalnya password manager).');

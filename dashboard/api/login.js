@@ -1,4 +1,4 @@
-import { send, sameOrigin, verifyPassword, safeEqual, setSession } from './_lib.js';
+import { send, sameOrigin, verifyPassword, safeEqual, setSession, envVal, isValidHash } from './_lib.js';
 
 /* Best-effort brute-force guard. Memory is per server instance, so it
    slows guessing down rather than being a hard limit; every failure is
@@ -17,8 +17,9 @@ export default async function handler(req, res) {
     return send(res, 429, { error: 'Terlalu banyak percobaan. Coba lagi dalam 15 menit.' });
   }
 
-  const { ADMIN_USERNAME, ADMIN_PASSWORD_HASH } = process.env;
+  const ADMIN_USERNAME = envVal('ADMIN_USERNAME'), ADMIN_PASSWORD_HASH = envVal('ADMIN_PASSWORD_HASH');
   if (!ADMIN_USERNAME || !ADMIN_PASSWORD_HASH) return send(res, 500, { error: 'Login belum diatur di server (lihat ADMIN.md).' });
+  if (!isValidHash(ADMIN_PASSWORD_HASH)) return send(res, 500, { error: 'ADMIN_PASSWORD_HASH di Vercel tidak lengkap atau rusak. Jalankan ulang skrip setup dan tempel ulang nilainya.' });
 
   const { username = '', password = '' } = req.body || {};
   const okUser = safeEqual(String(username).trim(), ADMIN_USERNAME);

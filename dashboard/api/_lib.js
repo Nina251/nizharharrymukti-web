@@ -110,12 +110,25 @@ export function sameOrigin(req) {
 /* ---------- Passwords (scrypt) ---------- */
 export function hashPassword(password, salt = crypto.randomBytes(16)) {
   const key = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
-  return `scrypt$${salt.toString('base64')}$${key.toString('base64')}`;
+  // Pemisah ':' (bukan '$') supaya tidak dianggap variabel saat ditempel ke Vercel.
+  return `scrypt:${salt.toString('base64')}:${key.toString('base64')}`;
+}
+
+// Nilai env dirapikan: spasi di ujung dan tanda kutip pembungkus dibuang.
+export function envVal(name) {
+  let v = String(process.env[name] ?? '').trim();
+  if (v.length >= 2 && /^(['"]).*\1$/.test(v)) v = v.slice(1, -1).trim();
+  return v;
+}
+
+export function isValidHash(stored) {
+  const [alg, saltB64, keyB64] = String(stored || '').split(/[:$]/);
+  return alg === 'scrypt' && !!saltB64 && !!keyB64 && Buffer.from(keyB64, 'base64').length === 64;
 }
 
 export function verifyPassword(password, stored) {
-  const [alg, saltB64, keyB64] = String(stored || '').split('$');
-  if (alg !== 'scrypt' || !saltB64 || !keyB64) return false;
+  if (!isValidHash(stored)) return false;
+  const [, saltB64, keyB64] = String(stored).split(/[:$]/);
   const expected = Buffer.from(keyB64, 'base64');
   const key = crypto.scryptSync(String(password), Buffer.from(saltB64, 'base64'), expected.length, { N: 16384, r: 8, p: 1 });
   return crypto.timingSafeEqual(key, expected);
@@ -132,7 +145,7 @@ const COOKIE = 'nh_admin';
 const SESSION_HOURS = 8;
 
 function secret() {
-  const s = process.env.SESSION_SECRET;
+  const s = envVal('SESSION_SECRET');
   if (!s || s.length < 32) throw new Error('SESSION_SECRET is missing or too short');
   return s;
 }
